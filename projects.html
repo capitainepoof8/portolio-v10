@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Page des projets : présentation et filtrage des réalisations. -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Projets de Soro Nontie Emmanuel.">
+  <title>Projets — Soro Nontie Emmanuel</title>
+  <!-- Feuille de style et logique interactive partagées avec les autres pages. -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="projects">
+  <!-- Accès clavier direct au contenu principal. -->
+  <a class="skip-link" href="#main-content">Aller au contenu</a>
+  <!-- En-tête fixe et accès à la navigation principale. -->
+  <header class="site-header" data-header><div class="container header-inner"><a class="brand page-link" href="home.html" aria-label="Retour à l'accueil"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span class="brand-name">SNE<span>.</span></span></a><a class="menu-toggle page-link" href="nav.html" aria-label="Ouvrir la navigation"><span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span></a><nav class="site-nav" aria-label="Navigation principale"><a class="nav-link page-link" data-page="home" href="home.html">Accueil</a><a class="nav-link is-active page-link" data-page="projects" href="projects.html">Projets</a><a class="nav-link page-link" data-page="about" href="about.html">À propos</a><a class="nav-link page-link" data-page="contact" href="contact.html">Contact</a></nav></div></header>
+
+  <!-- Contenu principal de la page des projets. -->
+  <main id="main-content">
+    <!-- Introduction éditoriale de la sélection. -->
+    <section class="page-hero section section-soft" aria-labelledby="projects-title">
+      <div class="container page-hero-inner">
+      <div>
+        <p class="eyebrow">02 / 04 · Sélection de travaux</p>
+        <h1 id="projects-title">Des projets pensés<br><em>pour avancer.</em></h1>
+      </div>
+        <p class="page-hero-lead">Quelques concepts et réalisations qui montrent ma manière de relier stratégie, design et développement.</p>
+      </div>
+    </section>
+    <!-- Grille filtrable des projets : les boutons sont pilotés par script.js. -->
+    <section class="projects section" aria-label="Liste des projets">
+      <div class="container">
+        <div class="filter-bar reveal" role="group" aria-label="Filtrer les projets">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Tout voir</button>
+          <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web</button>
+          <button class="filter-button" type="button" data-filter="produit" aria-pressed="false">Produit</button>
+          <button class="filter-button" type="button" data-filter="data" aria-pressed="false">Data &amp; gestion</button>
+        </div>
+
+        
+      <div class="projects-grid"><article class="project-card project-card-featured reveal" data-category="web produit"><div class="project-preview preview-logistics"><span class="preview-number">01</span><div class="preview-window"><span></span><span></span><span></span><i></i><i></i><i></i></div><span class="preview-word">FLOW</span></div><div class="project-meta"><span>Web · Produit</span><span>2026</span></div><h2>Plateforme logistique</h2><p>Une expérience claire pour piloter les opérations, suivre les livraisons et prendre de meilleures décisions.</p><a class="card-link page-link" href="contact.html" aria-label="Parler du projet Plateforme logistique">Voir le projet <span aria-hidden="true">↗</span></a></article>
+        <article class="project-card reveal reveal-delay" data-category="data produit"><div class="project-preview preview-invoice"><span class="preview-number">02</span><div class="invoice-shape"><b>INVOICE</b><span></span><span></span><span></span><strong>FCFA</strong></div></div><div class="project-meta"><span>Produit · Gestion</span><span>2025</span></div><h2>Facturation automatisée</h2><p>Un outil qui réduit les tâches répétitives et remet les données financières au centre du quotidien.</p><a class="card-link page-link" href="contact.html" aria-label="Parler du projet Facturation automatisée">Voir le projet <span aria-hidden="true">↗</span></a></article>
+        <article class="project-card reveal" data-category="web produit"><div class="project-preview preview-study"><span class="preview-number">03</span><div class="study-shape"><span></span><span></span><span></span><i></i></div><b>FOCUS<br>MODE</b></div><div class="project-meta"><span>Web · Éducation</span><span>2025</span></div><h2>Compagnon étudiant</h2><p>Une interface calme pour organiser ses priorités, suivre ses objectifs et apprendre avec plus de constance.</p><a class="card-link page-link" href="contact.html" aria-label="Parler du projet Compagnon étudiant">Voir le projet <span aria-hidden="true">↗</span></a></article>
+        <article class="project-card project-card-featured reveal reveal-delay" data-category="web data"><div class="project-preview preview-mobility"><span class="preview-number">04</span><div class="route-line"><i></i><i></i><i></i></div><div class="route-card"><b>YOUR<br>RIDE</b><span>NOW</span></div></div><div class="project-meta"><span>Web · Data</span><span>2024</span></div><h2>Mobilité urbaine</h2><p>Un concept de service pensé pour rendre les trajets plus accessibles, prévisibles et humains.</p><a class="card-link page-link" href="contact.html" aria-label="Parler du projet Mobilité urbaine">Voir le projet <span aria-hidden="true">↗</span></a></article></div><p class="filter-empty" data-filter-empty hidden>Aucun projet ne correspond à ce filtre.</p>
+    </div></section>
+  </main>
+
+  <!-- Footer partagé : liens secondaires et informations de fin de page. -->
+  <footer class="site-footer"><div class="container footer-top"><div class="footer-cta reveal"><p class="eyebrow">Un projet à imaginer ?</p><h2>Parlons<br><em>ensemble.</em></h2></div><div class="footer-links reveal reveal-delay"><div><span class="footer-label">Navigation</span><a class="page-link" href="home.html">Accueil</a><a class="page-link" href="projects.html">Projets</a><a class="page-link" href="about.html">À propos</a><a class="page-link" href="contact.html">Contact</a></div><div><span class="footer-label">Contact</span><a class="page-link" href="contact.html">M'écrire ↗</a><a class="page-link" href="contact.html">LinkedIn ↗</a></div></div></div><div class="container footer-bottom"><span>© <span class="current-year">2026</span> Soro Nontie Emmanuel</span><span>Conçu avec intention · Dakar</span><a class="page-link" href="home.html">Accueil ↑</a></div></footer>
+</body>
+</html>

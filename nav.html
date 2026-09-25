@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Écran de navigation plein écran du portfolio. -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Navigation du portfolio de Soro Nontie Emmanuel.">
+  <title>Navigation — Soro Nontie Emmanuel</title>
+  <!-- Feuille de style et logique de transition de page. -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="nav-page" data-page="nav">
+  <!-- Accès clavier direct à la liste des pages. -->
+  <a class="skip-link" href="#nav-content">Aller à la navigation</a>
+  <!-- Écran principal de navigation, animé à l'entrée et à la sortie. -->
+  <main class="nav-screen" id="nav-content">
+    <div class="nav-screen-top container"><a class="nav-logo page-link" href="home.html" aria-label="Retour à l'accueil"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span class="brand-name">SNE<span>.</span></span></a><button class="nav-close" type="button" data-nav-back aria-label="Fermer la navigation"><span aria-hidden="true">×</span></button></div>
+    <!-- Zone centrale : question d'orientation et liens de navigation. -->
+    <div class="container nav-screen-content"><p class="eyebrow">Que cherchez-vous ?</p><nav class="big-nav" aria-label="Navigation principale">
+        <a class="big-nav-link page-link" data-page-link="home.html" href="home.html"><span>01</span>Accueil</a>
+        <a class="big-nav-link page-link" data-page-link="projects.html" href="projects.html"><span>02</span>Projets</a>
+        <a class="big-nav-link page-link" data-page-link="about.html" href="about.html"><span>03</span>À propos</a>
+        <a class="big-nav-link page-link" data-page-link="contact.html" href="contact.html"><span>04</span>Contact</a>
+      </nav></div>
+    <!-- Informations discrètes affichées en bas de l'écran de navigation. -->
+    <div class="container nav-screen-bottom"><span>Portfolio · 2026</span><span>Soro Nontie Emmanuel</span></div>
+  </main>
+</body>
+</html>

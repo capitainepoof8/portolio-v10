@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Page Contact : informations de contact et formulaire. -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contacter Soro Nontie Emmanuel.">
+  <title>Contact — Soro Nontie Emmanuel</title>
+  <!-- Feuille de style et logique interactive partagées avec les autres pages. -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="contact">
+  <!-- Accès clavier direct au contenu principal. -->
+  <a class="skip-link" href="#main-content">Aller au contenu</a>
+  <!-- En-tête fixe et accès à la navigation principale. -->
+  <header class="site-header" data-header><div class="container header-inner"><a class="brand page-link" href="home.html" aria-label="Retour à l'accueil"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span class="brand-name">SNE<span>.</span></span></a><a class="menu-toggle page-link" href="nav.html" aria-label="Ouvrir la navigation"><span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span></a><nav class="site-nav" aria-label="Navigation principale"><a class="nav-link page-link" data-page="home" href="home.html">Accueil</a><a class="nav-link page-link" data-page="projects" href="projects.html">Projets</a><a class="nav-link page-link" data-page="about" href="about.html">À propos</a><a class="nav-link is-active page-link" data-page="contact" href="contact.html">Contact</a></nav></div></header>
+
+  <!-- Contenu principal de la page Contact. -->
+  <main id="main-content">
+    <!-- Introduction éditoriale avant les coordonnées et le formulaire. -->
+    <section class="page-hero section section-soft" aria-labelledby="contact-page-title"><div class="container page-hero-inner"><div><p class="eyebrow">04 / 04 · Échangeons</p><h1 id="contact-page-title">Construisons quelque chose de <em>juste.</em></h1></div><p class="page-hero-lead">Un projet, une question ou simplement l’envie d’échanger ? Écrivez-moi, je vous répondrai avec plaisir.</p></div></section>
+    <!-- Coordonnées, réseaux et formulaire validé côté client. -->
+    <section class="contact section" aria-labelledby="contact-title"><div class="container contact-layout"><div class="contact-intro reveal"><p class="eyebrow">Une idée en tête ?</p><h2 id="contact-title">Votre prochaine idée<br>commence <em>ici.</em></h2><p>Présentez-moi votre besoin, même en quelques lignes. Nous pourrons ensuite clarifier le problème, imaginer la bonne solution et définir la prochaine étape.</p><div class="contact-details"><a href="mailto:remplacez-par-votre-email@example.com">manuelsoro205@gmail.com</a><span>Dakar, Sénégal · Disponible à distance</span></div><div class="social-links" aria-label="Réseaux sociaux"><a href="#contact-form" aria-label="LinkedIn (lien à remplacer)">LinkedIn <span aria-hidden="true">↗</span></a><a href="#contact-form" aria-label="GitHub (lien à remplacer)">GitHub <span aria-hidden="true">↗</span></a><a href="#contact-form" aria-label="Instagram (lien à remplacer)">Instagram <span aria-hidden="true">↗</span></a></div></div>
+      <!-- Le formulaire est validé par script.js avant l'affichage du message de statut. -->
+      <form class="contact-form reveal reveal-delay" id="contact-form" novalidate><div class="form-heading"><span>04 / 04</span><span>CONTACT</span></div><div class="field-grid"><label class="field"><span>Votre nom</span><input type="text" name="name" autocomplete="name" placeholder="Soro Nontie" required minlength="2"><small class="field-error"></small></label><label class="field"><span>Votre email</span><input type="email" name="email" autocomplete="email" placeholder="vous@exemple.com" required><small class="field-error"></small></label></div><label class="field"><span>Sujet</span><input type="text" name="subject" placeholder="Parlons de votre projet" required minlength="3"><small class="field-error"></small></label><label class="field"><span>Votre message</span><textarea name="message" rows="5" placeholder="Dites-moi quelques mots sur votre idée..." required minlength="12"></textarea><small class="field-error"></small></label><button class="button button-dark form-submit" type="submit">Envoyer le message <span aria-hidden="true">↗</span></button><p class="form-status" role="status" aria-live="polite"></p></form>
+    </div></section>
+  </main>
+
+  <!-- Footer partagé : liens secondaires et informations de fin de page. -->
+  <footer class="site-footer"><div class="container footer-top"><div class="footer-cta reveal"><p class="eyebrow">On se retrouve bientôt</p><h2>Merci pour<br><em>votre visite.</em></h2></div><div class="footer-links reveal reveal-delay"><div><span class="footer-label">Navigation</span><a class="page-link" href="home.html">Accueil</a><a class="page-link" href="projects.html">Projets</a><a class="page-link" href="about.html">À propos</a><a class="page-link" href="contact.html">Contact</a></div><div><span class="footer-label">Me retrouver</span><a class="page-link" href="contact.html">LinkedIn ↗</a><a class="page-link" href="contact.html">GitHub ↗</a></div></div></div><div class="container footer-bottom"><span>© <span class="current-year">2026</span> Soro Nontie Emmanuel</span><span>Conçu avec intention · Dakar</span><a class="page-link" href="home.html">Accueil ↑</a></div></footer>
+</body>
+</html>

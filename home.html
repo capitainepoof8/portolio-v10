@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- Page d'accueil du portfolio : présentation, outils et appel à l'action. -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio de Soro Nontie Emmanuel, développeur et entrepreneur tech.">
+  <title>Accueil — Soro Nontie Emmanuel</title>
+  <!-- Feuille de style commune et script chargé après l'analyse du HTML. -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="home">
+  <!-- Lien d'accessibilité permettant d'atteindre directement le contenu. -->
+  <a class="skip-link" href="#main-content">Aller au contenu</a>
+  <!-- En-tête fixe : marque du portfolio et accès à la navigation plein écran. -->
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand page-link" href="home.html" aria-label="Retour à l'accueil"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span class="brand-name">SNE<span>.</span></span></a>
+      <a class="menu-toggle page-link" href="nav.html" aria-label="Ouvrir la navigation"><span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span></a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a class="nav-link is-active page-link" data-page="home" href="home.html">Accueil</a>
+        <a class="nav-link page-link" data-page="projects" href="projects.html">Projets</a>
+        <a class="nav-link page-link" data-page="about" href="about.html">À propos</a>
+        <a class="nav-link page-link" data-page="contact" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenu principal de la page d'accueil. -->
+  <main id="main-content">
+    <!-- Hero : message principal à gauche et portrait à droite. -->
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow hero-name">Soro Nontie Emmanuel · Portfolio 2026 · Dakar, Sénégal</p>
+          <h1 id="hero-title">Je transforme les idées en <em>produits utiles.</em></h1>
+          <p class="hero-intro">Étudiant en MIAGE, développeur et entrepreneur tech, je conçois des expériences numériques simples, solides et adaptées aux réalités des entreprises africaines.</p>
+          <div class="hero-actions"><a class="button button-dark page-link" href="projects.html">Découvrir mes projets <span aria-hidden="true">↗</span></a><a class="text-link page-link" href="contact.html">Parlons de votre idée <span aria-hidden="true">→</span></a></div>
+          <div class="hero-note"><span class="pulse-dot" aria-hidden="true"></span> Disponible pour de nouvelles collaborations</div>
+        </div>
+        <div class="hero-visual reveal reveal-delay">
+          <div class="hero-outline" aria-hidden="true"></div>
+          <div class="portrait-frame"><img src="ressources/profile.png" alt="Portrait de Soro Nontie Emmanuel" width="445" height="500"></div>
+          <div class="visual-stamp" aria-hidden="true"><span>DESIGN</span><span>·</span><span>CODE</span><span>·</span><span>IMPACT</span></div>
+          <div class="floating-label label-top">01 / 04</div><div class="floating-label label-bottom">Soro Nontie<br>Emmanuel</div>
+        </div>
+      </div>
+      <div class="container scroll-cue" aria-hidden="true"><span></span> Faites défiler</div>
+    </section>
+
+    <!-- Signature visuelle affichée avant la section des technologies. -->
+    <section class="home-signature" aria-label="Soro Nontie Emmanuel">
+      <div class="container">
+        <div class="signature-line">
+          <span class="brand-mark signature-logo" aria-hidden="true"><span></span><span></span></span>
+          <div class="signature-marquee" aria-hidden="true">
+            <div class="signature-track"><p>Soro Nontie <em>Emmanuel.</em></p><p>Soro Nontie <em>Emmanuel.</em></p></div>
+          </div>
+          <span class="brand-mark signature-logo" aria-hidden="true"><span></span><span></span></span>
+        </div>
+        <span class="sr-only">Soro Nontie Emmanuel</span>
+      </div>
+    </section>
+
+    <!-- Section des technologies présentées dans une ligne de badges. -->
+    <section class="home-technologies section-soft" aria-labelledby="technologies-title">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">Boîte à outils</p><h2 id="technologies-title">Technologies <em>utilisées.</em></h2></div><p class="section-lead">Des outils simples et fiables pour transformer une idée en produit utile.</p></div>
+        <div class="technology-row" aria-label="Technologies utilisées">
+          <div class="technology-badge technology-html"><span class="technology-mark">5</span><span>HTML</span></div>
+          <div class="technology-badge technology-css"><span class="technology-mark">#</span><span>CSS</span></div>
+          <div class="technology-badge technology-js"><span class="technology-mark">JS</span><span>JavaScript</span></div>
+          <div class="technology-badge technology-python"><span class="technology-mark">Py</span><span>Python</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer : navigation secondaire, réseaux et informations légales. -->
+  <footer class="site-footer">
+    <div class="container footer-top"><div class="footer-cta reveal"><p class="eyebrow">Fin de la visite</p><h2>À bientôt<br><em>pour la suite.</em></h2></div><div class="footer-links reveal reveal-delay"><div><span class="footer-label">Navigation</span><a class="page-link" href="home.html">Accueil</a><a class="page-link" href="projects.html">Projets</a><a class="page-link" href="about.html">À propos</a><a class="page-link" href="contact.html">Contact</a></div><div><span class="footer-label">Me retrouver</span><a class="page-link" href="contact.html">LinkedIn ↗</a><a class="page-link" href="contact.html">GitHub ↗</a><a class="page-link" href="contact.html">Instagram ↗</a></div></div></div>
+    <div class="container footer-bottom"><span>© <span class="current-year">2026</span> Soro Nontie Emmanuel</span><span>Conçu avec intention · Dakar</span><a class="page-link" href="home.html">Retour en haut ↑</a></div>
+  </footer>
+</body>
+</html>
