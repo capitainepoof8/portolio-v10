@@ -6,47 +6,176 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Projets de Soro Nontie Emmanuel.">
   <title>Projets — Soro Nontie Emmanuel</title>
-  <!-- Feuille de style et logique interactive partagées avec les autres pages. -->
-  <link rel="stylesheet" href="style.css">
+  <!-- Favicon, polices, système de design commun, styles de la page et scripts. -->
+  <link rel="icon" type="image/png" href="ressources/logo/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/projects.css">
   <script src="script.js" defer></script>
+  <script src="github-projects.js" defer></script>
 </head>
-<body data-page="projects">
+<body id="top" data-page="projects">
   <!-- Accès clavier direct au contenu principal. -->
   <a class="skip-link" href="#main-content">Aller au contenu</a>
-  <!-- En-tête fixe et accès à la navigation principale. -->
-  <header class="site-header" data-header><div class="container header-inner"><a class="brand page-link" href="home.html" aria-label="Retour à l'accueil"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span class="brand-name">SNE<span>.</span></span></a><a class="menu-toggle page-link" href="nav.html" aria-label="Ouvrir la navigation"><span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span></a><nav class="site-nav" aria-label="Navigation principale"><a class="nav-link page-link" data-page="home" href="home.html">Accueil</a><a class="nav-link is-active page-link" data-page="projects" href="projects.html">Projets</a><a class="nav-link page-link" data-page="about" href="about.html">À propos</a><a class="nav-link page-link" data-page="contact" href="contact.html">Contact</a></nav></div></header>
+
+  <!-- En-tête fixe : logo, appel à l'action et bouton du menu plein écran. -->
+  <header class="site-header" data-header>
+    <a class="site-logo page-link" href="index.html" aria-label="Retour à l'accueil"><img class="brand-logo" src="ressources/logo/logo-sne.png" alt="" width="43" height="44"></a>
+    <div class="header-actions">
+      <a class="btn btn-accent header-cta page-link" href="contact.html">Parlons-en <span class="btn-arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle><span class="menu-button-label">Menu</span><span class="menu-button-dots" aria-hidden="true"><i></i><i></i></span></button>
+    </div>
+  </header>
+
+  <!-- Menu plein écran, ouvert et fermé par script.js. -->
+  <div class="site-menu" id="site-menu" data-menu hidden>
+    <div class="site-menu-panel">
+      <div class="site-menu-top"><span class="label">[ Menu ]</span><button class="menu-close" type="button" data-menu-close aria-label="Fermer le menu">Fermer</button></div>
+      <nav class="site-menu-nav" aria-label="Navigation principale">
+        <a class="site-menu-link page-link" href="index.html" data-page-link="home"><span class="index">[ 01 ]</span>Accueil</a>
+        <a class="site-menu-link page-link" href="projects.html" data-page-link="projects"><span class="index">[ 02 ]</span>Projets</a>
+        <a class="site-menu-link page-link" href="about.html" data-page-link="about"><span class="index">[ 03 ]</span>À propos</a>
+        <a class="site-menu-link page-link" href="contact.html" data-page-link="contact"><span class="index">[ 04 ]</span>Contact</a>
+      </nav>
+      <div class="site-menu-bottom">
+        <div class="site-menu-contact"><a href="mailto:manuelsoro205@gmail.com">manuelsoro205@gmail.com</a><span>Dakar, Sénégal · Disponible à distance</span></div>
+        <div class="site-menu-social">
+          <a href="https://www.linkedin.com/in/emmanuel-soro-459468284/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/capitainepoof8" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.instagram.com/manuelsoro27" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Contenu principal de la page des projets. -->
   <main id="main-content">
     <!-- Introduction éditoriale de la sélection. -->
-    <section class="page-hero section section-soft" aria-labelledby="projects-title">
-      <div class="container page-hero-inner">
-      <div>
-        <p class="eyebrow">02 / 04 · Sélection de travaux</p>
-        <h1 id="projects-title">Des projets pensés<br><em>pour avancer.</em></h1>
-      </div>
-        <p class="page-hero-lead">Quelques concepts et réalisations qui montrent ma manière de relier stratégie, design et développement.</p>
+    <section class="projects-hero wrap" aria-labelledby="projects-title">
+      <p class="label">[ 02 / 04 ] Sélection de travaux</p>
+      <div class="grid-12 projects-hero-grid">
+        <h1 class="display-xl projects-hero-title" id="projects-title" data-split>Travaux</h1>
+        <sup class="projects-count" aria-label="4 projets">(04)</sup>
+        <p class="lead projects-hero-lead">Quelques concepts et réalisations qui montrent ma manière de relier stratégie, design et développement.</p>
       </div>
     </section>
     <!-- Grille filtrable des projets : les boutons sont pilotés par script.js. -->
-    <section class="projects section" aria-label="Liste des projets">
-      <div class="container">
-        <div class="filter-bar reveal" role="group" aria-label="Filtrer les projets">
-          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Tout voir</button>
-          <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web</button>
-          <button class="filter-button" type="button" data-filter="produit" aria-pressed="false">Produit</button>
-          <button class="filter-button" type="button" data-filter="data" aria-pressed="false">Data &amp; gestion</button>
-        </div>
+    <section class="projects wrap" aria-label="Liste des projets">
+      <div class="filter-bar reveal" role="group" aria-label="Filtrer les projets">
+        <button class="filter-button pill is-active" type="button" data-filter="all" aria-pressed="true">Tout voir</button>
+        <button class="filter-button pill" type="button" data-filter="web" aria-pressed="false">Web</button>
+        <button class="filter-button pill" type="button" data-filter="produit" aria-pressed="false">Produit</button>
+        <button class="filter-button pill" type="button" data-filter="data" aria-pressed="false">Data &amp; gestion</button>
+      </div>
 
-        
-      <div class="projects-grid"><article class="project-card project-card-featured reveal" data-category="web produit"><div class="project-preview preview-logistics"><span class="preview-number">01</span><div class="preview-window"><span></span><span></span><span></span><i></i><i></i><i></i></div><span class="preview-word">FLOW</span></div><div class="project-meta"><span>Web · Produit</span><span>2026</span></div><h2>Plateforme logistique</h2><p>Une expérience claire pour piloter les opérations, suivre les livraisons et prendre de meilleures décisions.</p><a class="card-link page-link" href="contact.html" aria-label="Parler du projet Plateforme logistique">Voir le projet <span aria-hidden="true">↗</span></a></article>
-        <article class="project-card reveal reveal-delay" data-category="data produit"><div class="project-preview preview-invoice"><span class="preview-number">02</span><div class="invoice-shape"><b>INVOICE</b><span></span><span></span><span></span><strong>FCFA</strong></div></div><div class="project-meta"><span>Produit · Gestion</span><span>2025</span></div><h2>Facturation automatisée</h2><p>Un outil qui réduit les tâches répétitives et remet les données financières au centre du quotidien.</p><a class="card-link page-link" href="contact.html" aria-label="Parler du projet Facturation automatisée">Voir le projet <span aria-hidden="true">↗</span></a></article>
-        <article class="project-card reveal" data-category="web produit"><div class="project-preview preview-study"><span class="preview-number">03</span><div class="study-shape"><span></span><span></span><span></span><i></i></div><b>FOCUS<br>MODE</b></div><div class="project-meta"><span>Web · Éducation</span><span>2025</span></div><h2>Compagnon étudiant</h2><p>Une interface calme pour organiser ses priorités, suivre ses objectifs et apprendre avec plus de constance.</p><a class="card-link page-link" href="contact.html" aria-label="Parler du projet Compagnon étudiant">Voir le projet <span aria-hidden="true">↗</span></a></article>
-        <article class="project-card project-card-featured reveal reveal-delay" data-category="web data"><div class="project-preview preview-mobility"><span class="preview-number">04</span><div class="route-line"><i></i><i></i><i></i></div><div class="route-card"><b>YOUR<br>RIDE</b><span>NOW</span></div></div><div class="project-meta"><span>Web · Data</span><span>2024</span></div><h2>Mobilité urbaine</h2><p>Un concept de service pensé pour rendre les trajets plus accessibles, prévisibles et humains.</p><a class="card-link page-link" href="contact.html" aria-label="Parler du projet Mobilité urbaine">Voir le projet <span aria-hidden="true">↗</span></a></article></div><p class="filter-empty" data-filter-empty hidden>Aucun projet ne correspond à ce filtre.</p>
-    </div></section>
+      <div class="projects-grid">
+        <article class="project-card project-card-featured reveal" data-category="web produit">
+          <div class="project-preview preview-logistics" aria-hidden="true">
+            <div class="project-visual">
+              <div class="preview-window"><span></span><span></span><span></span><i></i><i></i><i></i></div>
+              <span class="preview-word">FLOW</span>
+            </div>
+          </div>
+          <p class="project-meta label">[ 01 ] · Web · Produit · 2026</p>
+          <h2 class="display-m">Plateforme logistique</h2>
+          <p class="project-desc">Une expérience claire pour piloter les opérations, suivre les livraisons et prendre de meilleures décisions.</p>
+          <a class="link-arrow page-link" href="contact.html" aria-label="Parler du projet Plateforme logistique">Parler du projet <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project-card reveal" data-category="data produit">
+          <div class="project-preview preview-invoice" aria-hidden="true">
+            <div class="project-visual">
+              <div class="invoice-shape"><b>INVOICE</b><span></span><span></span><span></span><strong>FCFA</strong></div>
+            </div>
+          </div>
+          <p class="project-meta label">[ 02 ] · Produit · Gestion · 2025</p>
+          <h2 class="display-m">Facturation automatisée</h2>
+          <p class="project-desc">Un outil qui réduit les tâches répétitives et remet les données financières au centre du quotidien.</p>
+          <a class="link-arrow page-link" href="contact.html" aria-label="Parler du projet Facturation automatisée">Parler du projet <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project-card reveal" data-category="web produit">
+          <div class="project-preview preview-study" aria-hidden="true">
+            <div class="project-visual">
+              <div class="study-shape"><span></span><span></span><span></span><i></i></div>
+              <b>FOCUS<br>MODE</b>
+            </div>
+          </div>
+          <p class="project-meta label">[ 03 ] · Web · Éducation · 2025</p>
+          <h2 class="display-m">Compagnon étudiant</h2>
+          <p class="project-desc">Une interface calme pour organiser ses priorités, suivre ses objectifs et apprendre avec plus de constance.</p>
+          <a class="link-arrow page-link" href="contact.html" aria-label="Parler du projet Compagnon étudiant">Parler du projet <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project-card project-card-featured reveal" data-category="web data">
+          <div class="project-preview preview-mobility" aria-hidden="true">
+            <div class="project-visual">
+              <div class="route-line"><i></i><i></i><i></i></div>
+              <div class="route-card"><b>YOUR<br>RIDE</b><span>NOW</span></div>
+            </div>
+          </div>
+          <p class="project-meta label">[ 04 ] · Web · Data · 2024</p>
+          <h2 class="display-m">Mobilité urbaine</h2>
+          <p class="project-desc">Un concept de service pensé pour rendre les trajets plus accessibles, prévisibles et humains.</p>
+          <a class="link-arrow page-link" href="contact.html" aria-label="Parler du projet Mobilité urbaine">Parler du projet <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="filter-empty" data-filter-empty hidden>Aucun projet ne correspond à ce filtre.</p>
+    </section>
+    <!-- Derniers dépôts GitHub publics, chargés par github-projects.js. -->
+    <section class="github-repos section section-dark" aria-labelledby="github-repos-title">
+      <div class="wrap">
+        <div class="github-head">
+          <div>
+            <p class="index">[ GitHub ] En direct</p>
+            <h2 class="display-l" id="github-repos-title">Derniers dépôts publics.</h2>
+          </div>
+          <p class="github-lead">Cette liste se met à jour automatiquement à partir de mon profil GitHub.</p>
+        </div>
+        <div class="repo-grid" data-github-repos data-github-user="capitainepoof8" data-github-limit="6" aria-busy="true">
+          <div class="repo-card repo-card-skeleton" aria-hidden="true"></div>
+          <div class="repo-card repo-card-skeleton" aria-hidden="true"></div>
+          <div class="repo-card repo-card-skeleton" aria-hidden="true"></div>
+        </div>
+        <p class="repo-status" data-github-status role="status" hidden></p>
+        <a class="link-arrow repo-all-link" href="https://github.com/capitainepoof8?tab=repositories" target="_blank" rel="noopener">Voir tous mes dépôts sur GitHub</a>
+      </div>
+    </section>
   </main>
 
-  <!-- Footer partagé : liens secondaires et informations de fin de page. -->
-  <footer class="site-footer"><div class="container footer-top"><div class="footer-cta reveal"><p class="eyebrow">Un projet à imaginer ?</p><h2>Parlons<br><em>ensemble.</em></h2></div><div class="footer-links reveal reveal-delay"><div><span class="footer-label">Navigation</span><a class="page-link" href="home.html">Accueil</a><a class="page-link" href="projects.html">Projets</a><a class="page-link" href="about.html">À propos</a><a class="page-link" href="contact.html">Contact</a></div><div><span class="footer-label">Contact</span><a class="page-link" href="contact.html">M'écrire ↗</a><a class="page-link" href="contact.html">LinkedIn ↗</a></div></div></div><div class="container footer-bottom"><span>© <span class="current-year">2026</span> Soro Nontie Emmanuel</span><span>Conçu avec intention · Dakar</span><a class="page-link" href="home.html">Accueil ↑</a></div></footer>
+  <!-- Appel à l'action commun, avant le pied de page. -->
+  <section class="footer-cta panel" aria-label="Appel à l'action">
+    <p class="label">[ Une idée en tête ? ]</p>
+    <h2 class="display-l" data-split>Construisons quelque chose de juste.</h2>
+    <a class="btn btn-dark page-link" href="contact.html">Écrire un message <span class="btn-arrow" aria-hidden="true">↗</span></a>
+  </section>
+
+  <!-- Pied de page : navigation, réseaux, contact et mentions. -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <p class="label">[ Navigation ]</p>
+        <a class="page-link" href="index.html">Accueil</a>
+        <a class="page-link" href="projects.html">Projets</a>
+        <a class="page-link" href="about.html">À propos</a>
+        <a class="page-link" href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <p class="label">[ Réseaux ]</p>
+        <a href="https://www.linkedin.com/in/emmanuel-soro-459468284/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/capitainepoof8" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.instagram.com/manuelsoro27" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <div class="footer-col">
+        <p class="label">[ Contact ]</p>
+        <a href="mailto:manuelsoro205@gmail.com">manuelsoro205@gmail.com</a>
+        <span>Dakar, Sénégal · Disponible à distance</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="current-year">2026</span> Soro Nontie Emmanuel</span>
+      <span>Conçu avec intention · Dakar</span>
+      <a href="#top">Retour en haut ↑</a>
+    </div>
+  </footer>
 </body>
 </html>
