@@ -6,28 +6,145 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Contacter Soro Nontie Emmanuel.">
   <title>Contact — Soro Nontie Emmanuel</title>
-  <!-- Feuille de style et logique interactive partagées avec les autres pages. -->
-  <link rel="stylesheet" href="style.css">
+  <!-- Favicon, polices, système de design commun, styles de la page et scripts. -->
+  <link rel="icon" type="image/png" href="ressources/logo/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/contact.css">
   <script src="script.js" defer></script>
 </head>
-<body data-page="contact">
+<body id="top" data-page="contact">
   <!-- Accès clavier direct au contenu principal. -->
   <a class="skip-link" href="#main-content">Aller au contenu</a>
-  <!-- En-tête fixe et accès à la navigation principale. -->
-  <header class="site-header" data-header><div class="container header-inner"><a class="brand page-link" href="home.html" aria-label="Retour à l'accueil"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span class="brand-name">SNE<span>.</span></span></a><a class="menu-toggle page-link" href="nav.html" aria-label="Ouvrir la navigation"><span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span></a><nav class="site-nav" aria-label="Navigation principale"><a class="nav-link page-link" data-page="home" href="home.html">Accueil</a><a class="nav-link page-link" data-page="projects" href="projects.html">Projets</a><a class="nav-link page-link" data-page="about" href="about.html">À propos</a><a class="nav-link is-active page-link" data-page="contact" href="contact.html">Contact</a></nav></div></header>
+
+  <!-- En-tête fixe : logo, appel à l'action et bouton du menu plein écran. -->
+  <header class="site-header" data-header>
+    <a class="site-logo page-link" href="index.html" aria-label="Retour à l'accueil"><img class="brand-logo" src="ressources/logo/logo-sne.png" alt="" width="43" height="44"></a>
+    <div class="header-actions">
+      <a class="btn btn-accent header-cta page-link" href="contact.html">Parlons-en <span class="btn-arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle><span class="menu-button-label">Menu</span><span class="menu-button-dots" aria-hidden="true"><i></i><i></i></span></button>
+    </div>
+  </header>
+
+  <!-- Menu plein écran, ouvert et fermé par script.js. -->
+  <div class="site-menu" id="site-menu" data-menu hidden>
+    <div class="site-menu-panel">
+      <div class="site-menu-top"><span class="label">[ Menu ]</span><button class="menu-close" type="button" data-menu-close aria-label="Fermer le menu">Fermer</button></div>
+      <nav class="site-menu-nav" aria-label="Navigation principale">
+        <a class="site-menu-link page-link" href="index.html" data-page-link="home"><span class="index">[ 01 ]</span>Accueil</a>
+        <a class="site-menu-link page-link" href="projects.html" data-page-link="projects"><span class="index">[ 02 ]</span>Projets</a>
+        <a class="site-menu-link page-link" href="about.html" data-page-link="about"><span class="index">[ 03 ]</span>À propos</a>
+        <a class="site-menu-link page-link" href="contact.html" data-page-link="contact"><span class="index">[ 04 ]</span>Contact</a>
+      </nav>
+      <div class="site-menu-bottom">
+        <div class="site-menu-contact"><a href="mailto:manuelsoro205@gmail.com">manuelsoro205@gmail.com</a><span>Dakar, Sénégal · Disponible à distance</span></div>
+        <div class="site-menu-social">
+          <a href="https://www.linkedin.com/in/emmanuel-soro-459468284/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/capitainepoof8" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.instagram.com/manuelsoro27" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Contenu principal de la page Contact. -->
   <main id="main-content">
     <!-- Introduction éditoriale avant les coordonnées et le formulaire. -->
-    <section class="page-hero section section-soft" aria-labelledby="contact-page-title"><div class="container page-hero-inner"><div><p class="eyebrow">04 / 04 · Échangeons</p><h1 id="contact-page-title">Construisons quelque chose de <em>juste.</em></h1></div><p class="page-hero-lead">Un projet, une question ou simplement l’envie d’échanger ? Écrivez-moi, je vous répondrai avec plaisir.</p></div></section>
+    <section class="contact-hero wrap" aria-labelledby="contact-page-title">
+      <p class="label">[ 04 / 04 ] Échangeons</p>
+      <h1 class="display-xl" id="contact-page-title" data-split>Parlons<br>de votre <span class="text-accent">idée.</span></h1>
+      <p class="lead">Un projet, une question ou simplement l’envie d’échanger ? Écrivez-moi, je vous répondrai avec plaisir.</p>
+    </section>
+
     <!-- Coordonnées, réseaux et formulaire validé côté client. -->
-    <section class="contact section" aria-labelledby="contact-title"><div class="container contact-layout"><div class="contact-intro reveal"><p class="eyebrow">Une idée en tête ?</p><h2 id="contact-title">Votre prochaine idée<br>commence <em>ici.</em></h2><p>Présentez-moi votre besoin, même en quelques lignes. Nous pourrons ensuite clarifier le problème, imaginer la bonne solution et définir la prochaine étape.</p><div class="contact-details"><a href="mailto:remplacez-par-votre-email@example.com">manuelsoro205@gmail.com</a><span>Dakar, Sénégal · Disponible à distance</span></div><div class="social-links" aria-label="Réseaux sociaux"><a href="#contact-form" aria-label="LinkedIn (lien à remplacer)">LinkedIn <span aria-hidden="true">↗</span></a><a href="#contact-form" aria-label="GitHub (lien à remplacer)">GitHub <span aria-hidden="true">↗</span></a><a href="#contact-form" aria-label="Instagram (lien à remplacer)">Instagram <span aria-hidden="true">↗</span></a></div></div>
-      <!-- Le formulaire est validé par script.js avant l'affichage du message de statut. -->
-      <form class="contact-form reveal reveal-delay" id="contact-form" novalidate><div class="form-heading"><span>04 / 04</span><span>CONTACT</span></div><div class="field-grid"><label class="field"><span>Votre nom</span><input type="text" name="name" autocomplete="name" placeholder="Soro Nontie" required minlength="2"><small class="field-error"></small></label><label class="field"><span>Votre email</span><input type="email" name="email" autocomplete="email" placeholder="vous@exemple.com" required><small class="field-error"></small></label></div><label class="field"><span>Sujet</span><input type="text" name="subject" placeholder="Parlons de votre projet" required minlength="3"><small class="field-error"></small></label><label class="field"><span>Votre message</span><textarea name="message" rows="5" placeholder="Dites-moi quelques mots sur votre idée..." required minlength="12"></textarea><small class="field-error"></small></label><button class="button button-dark form-submit" type="submit">Envoyer le message <span aria-hidden="true">↗</span></button><p class="form-status" role="status" aria-live="polite"></p></form>
-    </div></section>
+    <section class="section contact-main" aria-label="Coordonnées et formulaire">
+      <div class="wrap grid-12">
+        <div class="contact-info reveal">
+          <p class="index">[ 01 ] Écrire directement</p>
+          <a class="contact-email display-m" href="mailto:manuelsoro205@gmail.com">manuelsoro205@gmail.com</a>
+          <p class="contact-place">Dakar, Sénégal · Disponible à distance</p>
+
+          <p class="index contact-social-index">[ 02 ] Réseaux</p>
+          <div class="list-rows">
+            <a class="list-row" href="https://www.linkedin.com/in/emmanuel-soro-459468284/" target="_blank" rel="noopener">
+              <span class="list-row-index">01</span>
+              <span class="list-row-title">LinkedIn</span>
+              <span class="list-row-meta" aria-hidden="true">↗</span>
+            </a>
+            <a class="list-row" href="https://github.com/capitainepoof8" target="_blank" rel="noopener">
+              <span class="list-row-index">02</span>
+              <span class="list-row-title">GitHub</span>
+              <span class="list-row-meta" aria-hidden="true">↗</span>
+            </a>
+            <a class="list-row" href="https://www.instagram.com/manuelsoro27" target="_blank" rel="noopener">
+              <span class="list-row-index">03</span>
+              <span class="list-row-title">Instagram</span>
+              <span class="list-row-meta" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Le formulaire est validé par script.js avant l'affichage du message de statut. -->
+        <div class="panel contact-panel reveal">
+          <p class="index">[ 03 ] Formulaire</p>
+          <form class="contact-form" id="contact-form" novalidate>
+            <label class="field">
+              <span>Votre nom</span>
+              <input type="text" name="name" autocomplete="name" placeholder="Soro Nontie" required minlength="2">
+              <small class="field-error"></small>
+            </label>
+            <label class="field">
+              <span>Votre email</span>
+              <input type="email" name="email" autocomplete="email" placeholder="vous@exemple.com" required>
+              <small class="field-error"></small>
+            </label>
+            <label class="field">
+              <span>Sujet</span>
+              <input type="text" name="subject" placeholder="Parlons de votre projet" required minlength="3">
+              <small class="field-error"></small>
+            </label>
+            <label class="field">
+              <span>Votre message</span>
+              <textarea name="message" rows="5" placeholder="Dites-moi quelques mots sur votre idée..." required minlength="12"></textarea>
+              <small class="field-error"></small>
+            </label>
+            <button class="btn btn-accent form-submit" type="submit">Envoyer le message <span class="btn-arrow" aria-hidden="true">↗</span></button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Footer partagé : liens secondaires et informations de fin de page. -->
-  <footer class="site-footer"><div class="container footer-top"><div class="footer-cta reveal"><p class="eyebrow">On se retrouve bientôt</p><h2>Merci pour<br><em>votre visite.</em></h2></div><div class="footer-links reveal reveal-delay"><div><span class="footer-label">Navigation</span><a class="page-link" href="home.html">Accueil</a><a class="page-link" href="projects.html">Projets</a><a class="page-link" href="about.html">À propos</a><a class="page-link" href="contact.html">Contact</a></div><div><span class="footer-label">Me retrouver</span><a class="page-link" href="contact.html">LinkedIn ↗</a><a class="page-link" href="contact.html">GitHub ↗</a></div></div></div><div class="container footer-bottom"><span>© <span class="current-year">2026</span> Soro Nontie Emmanuel</span><span>Conçu avec intention · Dakar</span><a class="page-link" href="home.html">Accueil ↑</a></div></footer>
+  <!-- Pied de page : navigation, réseaux, contact et mentions (pas d'appel à l'action sur cette page). -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <p class="label">[ Navigation ]</p>
+        <a class="page-link" href="index.html">Accueil</a>
+        <a class="page-link" href="projects.html">Projets</a>
+        <a class="page-link" href="about.html">À propos</a>
+        <a class="page-link" href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <p class="label">[ Réseaux ]</p>
+        <a href="https://www.linkedin.com/in/emmanuel-soro-459468284/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/capitainepoof8" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.instagram.com/manuelsoro27" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <div class="footer-col">
+        <p class="label">[ Contact ]</p>
+        <a href="mailto:manuelsoro205@gmail.com">manuelsoro205@gmail.com</a>
+        <span>Dakar, Sénégal · Disponible à distance</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="current-year">2026</span> Soro Nontie Emmanuel</span>
+      <span>Conçu avec intention · Dakar</span>
+      <a href="#top">Retour en haut ↑</a>
+    </div>
+  </footer>
 </body>
 </html>

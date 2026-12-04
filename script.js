@@ -1,159 +1,227 @@
-// Référence vers le document courant, utilisée pour appliquer les états de transition.
+/* ==========================================================================
+   script.js : comportements communs du portfolio (sans dépendance).
+   Menu plein écran, en-tête masqué au défilement, transitions de page,
+   apparitions au défilement, année courante, filtres des projets et
+   validation du formulaire de contact.
+   ========================================================================== */
+'use strict';
+
 const body = document.body;
-// Élément d'en-tête dont l'apparence change après le défilement.
+// Page courante déclarée par l'attribut data-page du body.
+const currentPage = body.dataset.page;
+// Respect de la préférence système qui demande de réduire les animations.
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ==========================================================================
+   1. Année courante
+   ========================================================================== */
+document.querySelectorAll('.current-year').forEach((element) => {
+  element.textContent = String(new Date().getFullYear());
+});
+
+/* ==========================================================================
+   2. Menu plein écran
+   ========================================================================== */
+const menu = document.querySelector('[data-menu]');
+const menuToggle = document.querySelector('[data-menu-toggle]');
+const menuClose = document.querySelector('[data-menu-close]');
 const header = document.querySelector('[data-header]');
-// Bouton/menu mobile conservé pour les pages qui utilisent cette navigation.
-const menuToggle = document.querySelector('.menu-toggle');
-// Liens de navigation qui doivent refléter la page actuellement ouverte.
-const navLinks = [...document.querySelectorAll('.nav-link[data-page]')];
-// Éléments dont l'année est remplie automatiquement côté JavaScript.
-const yearElements = document.querySelectorAll('.current-year, #current-year');
+// Durée de l'animation de fermeture avant de reposer l'attribut hidden.
+const MENU_CLOSE_DELAY = reduceMotion ? 0 : 400;
+let menuCloseTimer = null;
+
+const isMenuOpen = () => Boolean(menu && !menu.hidden && menu.classList.contains('is-open'));
+
+// Ouvre le menu : retire hidden, puis ajoute la classe d'animation au rendu suivant.
+const openMenu = () => {
+  if (!menu) return;
+  window.clearTimeout(menuCloseTimer);
+  menu.hidden = false;
+  // Lecture forcée de la mise en page pour que la transition parte bien de l'état fermé.
+  void menu.offsetHeight;
+  menu.classList.add('is-open');
+  body.classList.add('menu-open');
+  header?.classList.remove('is-hidden');
+  menuToggle?.setAttribute('aria-expanded', 'true');
+  menu.querySelector('.site-menu-link')?.focus();
+};
+
+// Ferme le menu, repose hidden après l'animation et rend le focus au bouton.
+const closeMenu = ({ restoreFocus = true } = {}) => {
+  if (!menu || menu.hidden) return;
+  menu.classList.remove('is-open');
+  body.classList.remove('menu-open');
+  menuToggle?.setAttribute('aria-expanded', 'false');
+  menuCloseTimer = window.setTimeout(() => { menu.hidden = true; }, MENU_CLOSE_DELAY);
+  if (restoreFocus) menuToggle?.focus();
+};
+
+menuToggle?.addEventListener('click', () => {
+  if (isMenuOpen()) closeMenu();
+  else openMenu();
+});
+menuClose?.addEventListener('click', () => closeMenu());
+
+// La touche Échap ferme le menu.
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && isMenuOpen()) closeMenu();
+});
+
+// Marque le lien de la page courante.
+document.querySelectorAll('[data-page-link]').forEach((link) => {
+  if (link.dataset.pageLink === currentPage) link.setAttribute('aria-current', 'page');
+});
+
+/* ==========================================================================
+   3. En-tête masqué quand on défile vers le bas
+   ========================================================================== */
+let lastScrollY = window.scrollY;
+let scrollTicking = false;
+
+const updateHeader = () => {
+  const y = window.scrollY;
+  if (!isMenuOpen()) {
+    if (y > 120 && y > lastScrollY) header?.classList.add('is-hidden');
+    else if (y < lastScrollY || y <= 120) header?.classList.remove('is-hidden');
+  }
+  lastScrollY = y;
+  scrollTicking = false;
+};
+
+// Logo lisible : l'en-tête reçoit .is-on-dark quand son centre vertical est sur une zone sombre.
+const darkZones = document.querySelectorAll('.home-hero, .section-dark, .footer-cta');
+const updateHeaderTheme = () => {
+  if (!header || darkZones.length === 0) return;
+  const probe = header.getBoundingClientRect().height / 2;
+  const onDark = [...darkZones].some((zone) => {
+    const rect = zone.getBoundingClientRect();
+    return rect.top <= probe && rect.bottom >= probe;
+  });
+  header.classList.toggle('is-on-dark', onDark);
+};
+
+const onScrollOrResize = () => {
+  if (scrollTicking) return;
+  scrollTicking = true;
+  window.requestAnimationFrame(() => {
+    updateHeader();
+    updateHeaderTheme();
+  });
+};
+
+window.addEventListener('scroll', onScrollOrResize, { passive: true });
+window.addEventListener('resize', onScrollOrResize, { passive: true });
+updateHeaderTheme();
+
+/* ==========================================================================
+   4. Transitions de page
+   ========================================================================== */
+// Durée pendant laquelle le rideau monte avant le changement de page.
+const LEAVE_DELAY = 600;
+
+// Le rideau d'arrivée est une animation CSS autonome (voir base.css) : aucun code ici.
+// Retour arrière depuis le cache du navigateur : le rideau de sortie doit disparaître.
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted || body.classList.contains('is-leaving')) body.classList.remove('is-leaving');
+});
+
+// Vérifie qu'un lien mène vers une page HTML interne du portfolio.
+const isInternalPage = (link) => {
+  if (!link.href || link.target || link.hasAttribute('download')) return false;
+  const url = new URL(link.href, window.location.href);
+  return url.origin === window.location.origin && url.pathname.endsWith('.html');
+};
+
+document.querySelectorAll('a.page-link').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    // Laisse le navigateur gérer les clics avec modificateur et les liens externes.
+    if (reduceMotion || event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!isInternalPage(link)) return;
+    event.preventDefault();
+    const href = link.href;
+    body.classList.add('is-leaving');
+    window.setTimeout(() => { window.location.href = href; }, LEAVE_DELAY);
+  });
+});
+
+/* ==========================================================================
+   5. Apparitions au défilement
+   ========================================================================== */
+// Découpe les textes d'un nœud en mots, en conservant <br>, <em> et autres éléments imbriqués.
+const splitNode = (node, counter) => {
+  [...node.childNodes].forEach((child) => {
+    if (child.nodeType === Node.TEXT_NODE) {
+      if (!child.nodeValue.trim()) return;
+      const fragment = document.createDocumentFragment();
+      child.nodeValue.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          fragment.append(document.createTextNode(part));
+          return;
+        }
+        const word = document.createElement('span');
+        word.className = 'split-word';
+        word.setAttribute('aria-hidden', 'true');
+        const inner = document.createElement('span');
+        inner.className = 'split-word-inner';
+        inner.style.setProperty('--i', String(counter.value));
+        inner.textContent = part;
+        word.append(inner);
+        fragment.append(word);
+        counter.value += 1;
+      });
+      child.replaceWith(fragment);
+    } else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== 'BR') {
+      splitNode(child, counter);
+    }
+  });
+};
+
+// Prépare un élément [data-split] une seule fois, avec un texte lisible pour les lecteurs d'écran.
+const splitText = (element) => {
+  if (element.dataset.splitReady) return;
+  element.dataset.splitReady = 'true';
+  if (!element.hasAttribute('aria-label')) {
+    element.setAttribute('aria-label', element.textContent.replace(/\s+/g, ' ').trim());
+  }
+  splitNode(element, { value: 0 });
+};
+
+const revealObserver = (!reduceMotion && 'IntersectionObserver' in window)
+  ? new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.15 })
+  : null;
+
+// Observe un élément .reveal ou [data-split] ; exposée pour le contenu ajouté plus tard.
+const observeReveal = (element) => {
+  if (!element) return;
+  if (!revealObserver) {
+    element.classList.add('is-visible');
+    return;
+  }
+  if (element.hasAttribute('data-split')) splitText(element);
+  revealObserver.observe(element);
+};
+window.observeReveal = observeReveal;
+
+document.querySelectorAll('.reveal, [data-split]').forEach(observeReveal);
+
+/* ==========================================================================
+   6. Filtres des projets
+   ========================================================================== */
 // Boutons de filtre disponibles sur la page des projets.
 const filterButtons = [...document.querySelectorAll('[data-filter]')];
 // Cartes de projets qui seront affichées ou masquées selon le filtre actif.
 const projectCards = [...document.querySelectorAll('.project-card')];
 // Message affiché lorsque aucun projet ne correspond au filtre.
 const filterEmpty = document.querySelector('[data-filter-empty]');
-// Formulaire de contact présent uniquement sur la page Contact.
-const contactForm = document.querySelector('#contact-form');
-// Respect de la préférence système qui demande de réduire les animations.
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Titres et textes dont chaque mot reçoit une animation d'apparition.
-const textTargets = [...document.querySelectorAll('main h1, main h2, main .eyebrow, main .hero-intro, main .page-hero-lead, .big-nav-link')];
 
-// Découpe un titre en mots afin de les révéler progressivement sans modifier son accessibilité.
-const prepareTextReveal = (element) => {
-  // Évite de préparer deux fois le même élément lorsqu'il est observé à nouveau.
-  if (element.dataset.textPrepared) return;
-  // Marque l'élément et conserve une version lisible pour les lecteurs d'écran.
-  element.dataset.textPrepared = 'true';
-  element.classList.add('text-reveal');
-  element.setAttribute('aria-label', element.textContent.replace(/^\s*\d+/, '').replace(/\s+/g, ' ').trim());
-  // Le TreeWalker parcourt aussi les textes imbriqués dans les liens de navigation.
-  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-  const textNodes = [];
-  while (walker.nextNode()) textNodes.push(walker.currentNode);
-  // Chaque mot reçoit un index utilisé par le délai CSS de l'animation.
-  let index = 0;
-  textNodes.forEach((node) => {
-    // Ignore les nœuds qui ne contiennent que des espaces.
-    if (!node.nodeValue.trim()) return;
-    const fragment = document.createDocumentFragment();
-    // Sépare les mots des espaces pour conserver exactement la mise en forme du texte.
-    node.nodeValue.split(/(\s+)/).forEach((part) => {
-      if (!part) return;
-      if (/\s+/.test(part)) {
-        fragment.append(document.createTextNode(part));
-        return;
-      }
-      // Les mots sont encapsulés individuellement pour permettre un mouvement vertical.
-      const word = document.createElement('span');
-      word.className = 'text-reveal-word';
-      word.style.setProperty('--reveal-index', Math.min(index, 12));
-      word.textContent = part;
-      fragment.append(word);
-      index += 1;
-    });
-    node.replaceWith(fragment);
-  });
-};
-
-// Lance les animations d'entrée uniquement si l'utilisateur ne les a pas désactivées.
-if (!reduceMotion) {
-  body.classList.add('has-text-reveal');
-  textTargets.forEach(prepareTextReveal);
-  body.classList.add('page-enter');
-  requestAnimationFrame(() => body.classList.add('page-enter-active'));
-  // Retire les classes après la fin du fade-up global.
-  window.setTimeout(() => body.classList.remove('page-enter', 'page-enter-active'), 950);
-}
-
-// Lit la page déclarée dans l'attribut data-page du document.
-const currentPage = body?.dataset.page;
-// Le home rejoue ses apparitions lorsque l'utilisateur remonte dans la page.
-const isHomePage = currentPage === 'home';
-// Maintient automatiquement l'année du portfolio à jour.
-yearElements.forEach((element) => { element.textContent = new Date().getFullYear(); });
-
-// Marque le lien correspondant à la page actuelle lorsqu'une navigation compacte existe.
-if (currentPage) {
-  navLinks.forEach((link) => link.classList.toggle('is-active', link.dataset.page === currentPage));
-}
-
-// Déclenche la sortie animée avant de changer réellement de document.
-const goTo = (href) => {
-  // Une préférence de mouvement réduit doit naviguer sans délai artificiel.
-  if (reduceMotion) {
-    window.location.href = href;
-    return;
-  }
-
-  // Le CSS masque et déplace doucement la page actuelle avant la navigation.
-  body.classList.add('page-leaving');
-  window.setTimeout(() => { window.location.href = href; }, 780);
-};
-
-// Vérifie qu'un lien pointe vers une page HTML interne du portfolio.
-const isInternalPage = (link) => {
-  if (!link.href || link.target === '_blank' || link.hasAttribute('download')) return false;
-  const url = new URL(link.href, window.location.href);
-  return url.origin === window.location.origin && url.pathname.endsWith('.html');
-};
-
-// Intercepte les liens internes pour appliquer la transition avant le changement de page.
-document.querySelectorAll('a.page-link').forEach((link) => {
-  link.addEventListener('click', (event) => {
-    // Laisse le navigateur gérer les ouvertures externes et les clics avec modificateur.
-    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !isInternalPage(link)) return;
-    event.preventDefault();
-    const url = new URL(link.href, window.location.href);
-    // Mémorise la page d'origine pour que le bouton de fermeture de la navigation y retourne.
-    if (url.pathname.endsWith('/nav.html') || url.pathname.endsWith('\\nav.html')) {
-      sessionStorage.setItem('portfolio-return-page', window.location.href);
-    }
-    goTo(url.href);
-  });
-});
-
-// Retourne vers la page visitée avant l'ouverture de l'écran de navigation.
-const backFromNavigation = () => {
-  const returnPage = sessionStorage.getItem('portfolio-return-page') || 'home.html';
-  sessionStorage.removeItem('portfolio-return-page');
-  goTo(returnPage);
-};
-
-// Active le bouton de fermeture uniquement lorsqu'il existe sur nav.html.
-document.querySelector('[data-nav-back]')?.addEventListener('click', backFromNavigation);
-
-// Réduit l'en-tête lorsque l'utilisateur a commencé à faire défiler la page.
-window.addEventListener('scroll', () => {
-  header?.classList.toggle('is-scrolled', window.scrollY > 24);
-}, { passive: true });
-
-// Regroupe les éléments à révéler au chargement ou lorsqu'ils entrent dans la fenêtre.
-const revealElements = [...document.querySelectorAll('.reveal')];
-const animationTargets = [...new Set([...revealElements, ...textTargets])];
-// IntersectionObserver évite de jouer les animations avant que le contenu soit visible.
-if ('IntersectionObserver' in window && !reduceMotion) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      // Chaque entrée active ou réinitialise son animation selon sa visibilité.
-      const visibleClass = entry.target.classList.contains('text-reveal') ? 'is-text-visible' : 'is-visible';
-      entry.target.classList.toggle(visibleClass, entry.isIntersecting);
-      entry.target.querySelectorAll?.('.text-reveal').forEach((element) => element.classList.toggle('is-text-visible', entry.isIntersecting));
-
-      // Les autres pages jouent leur animation une seule fois ; le home reste observé pour le retour vers le haut.
-      if (entry.isIntersecting && !isHomePage) observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.12 });
-  animationTargets.forEach((element) => revealObserver.observe(element));
-} else {
-  // Affiche immédiatement le contenu si l'observateur n'est pas disponible ou si les animations sont réduites.
-  revealElements.forEach((element) => element.classList.add('is-visible'));
-  textTargets.forEach((element) => element.classList.add('is-text-visible'));
-}
-
-// Filtre les cartes de projets sans recharger la page.
 filterButtons.forEach((button) => {
   button.addEventListener('click', () => {
     // Le bouton actif détermine la catégorie affichée.
@@ -173,6 +241,12 @@ filterButtons.forEach((button) => {
     if (filterEmpty) filterEmpty.hidden = visibleCount !== 0;
   });
 });
+
+/* ==========================================================================
+   7. Validation du formulaire de contact
+   ========================================================================== */
+// Formulaire de contact présent uniquement sur la page Contact.
+const contactForm = document.querySelector('#contact-form');
 
 // Règles de validation des champs du formulaire avant son envoi.
 const validators = {

@@ -1,0 +1,148 @@
+/* ==========================================================================
+   contact.css : styles propres à la page Contact (contact.html).
+   S'appuie sur les variables et les classes de css/base.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Hero
+   ========================================================================== */
+.contact-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  padding-top: 160px;
+}
+.contact-hero .lead { max-width: 36ch; }
+
+/* ==========================================================================
+   2. Coordonnées (colonne gauche)
+   ========================================================================== */
+.contact-main { padding-top: clamp(64px, 8vw, 120px); }
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  grid-column: 1 / span 6;
+}
+
+/* Adresse e-mail en grand : mots longs coupés si besoin, trait dessiné au survol. */
+.contact-email {
+  position: relative;
+  padding-bottom: 6px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.contact-email::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  content: "";
+  transform: scaleX(.2);
+  transform-origin: left;
+  transition: transform .5s var(--ease);
+}
+.contact-email:hover { color: var(--accent); }
+.contact-email:hover::after { transform: scaleX(1); }
+
+.contact-place { color: var(--muted); font-size: 16px; }
+
+.contact-social-index { margin-top: clamp(32px, 5vw, 64px); }
+.contact-info .list-rows { width: 100%; }
+
+/* ==========================================================================
+   3. Formulaire (colonne droite)
+   ========================================================================== */
+.contact-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  grid-column: 8 / -1;
+  margin-inline: 0;
+  padding: clamp(24px, 3vw, 44px);
+  background: var(--surface);
+}
+
+.contact-form { display: flex; flex-direction: column; gap: 28px; }
+
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field > span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 8px 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  transition: border-color .3s var(--ease);
+}
+.field textarea { resize: vertical; min-height: 120px; }
+.field input::placeholder,
+.field textarea::placeholder { color: rgba(12, 12, 20, .3); }
+.field input:focus,
+.field textarea:focus { border-bottom-color: var(--accent); outline: none; }
+.field input:focus-visible,
+.field textarea:focus-visible { outline: none; }
+
+.field-error { min-height: 1.2em; color: #e5484d; font-size: 13px; }
+
+.field.has-error > span { color: #e5484d; }
+.field.has-error input,
+.field.has-error textarea { border-bottom-color: #e5484d; }
+
+.form-submit { align-self: flex-start; }
+
+.form-status { min-height: 1.4em; font-size: 15px; }
+.form-status.is-error { color: #e5484d; }
+.form-status.is-success { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+.form-status.is-success::before {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--highlight);
+  box-shadow: 0 0 0 4px rgba(198, 244, 50, .35);
+  content: "";
+}
+
+/* ==========================================================================
+   4. Responsive
+   ========================================================================== */
+@media (max-width: 900px) {
+  .contact-hero { padding-top: 140px; }
+  .contact-info,
+  .contact-panel { grid-column: 1 / -1; }
+  .contact-panel { margin-top: 24px; }
+}
+
+@media (max-width: 640px) {
+  .contact-hero { gap: 24px; padding-top: 120px; }
+  .field input,
+  .field textarea { font-size: 18px; }
+  .form-submit { width: 100%; }
+}
+
+/* ==========================================================================
+   5. Mouvement réduit
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .contact-email::after { transform: scaleX(1); transition: none; }
+  .field input,
+  .field textarea { transition: none; }
+}

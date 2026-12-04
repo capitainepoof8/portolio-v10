@@ -1,0 +1,273 @@
+/* ==========================================================================
+   projects.css : styles propres à la page Projets (projects.html).
+   S'appuie sur les variables et les classes de css/base.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Hero
+   ========================================================================== */
+.projects-hero { padding-top: 160px; padding-bottom: clamp(56px, 8vw, 120px); }
+
+.projects-hero-grid { align-items: end; margin-top: 28px; row-gap: 32px; }
+
+.projects-hero-title { grid-column: 1 / span 8; }
+
+/* Compteur en exposant, à droite du titre. */
+.projects-count {
+  grid-column: 9 / span 4;
+  align-self: start;
+  margin-top: .4em;
+  font-family: var(--font-mono);
+  font-size: clamp(14px, 1.6vw, 22px);
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+
+.projects-hero-lead { grid-column: 7 / span 6; justify-self: end; text-align: right; }
+
+/* ==========================================================================
+   2. Filtres
+   ========================================================================== */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: clamp(32px, 5vw, 64px); }
+
+.filter-button {
+  padding: 10px 18px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+}
+.filter-button:hover { border-color: var(--ink); }
+.filter-button.is-active,
+.filter-button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* ==========================================================================
+   3. Cartes de projets
+   ========================================================================== */
+.projects { padding-bottom: var(--section-y); }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: clamp(48px, 6vw, 96px);
+  align-items: start;
+}
+
+.project-card { display: flex; flex-direction: column; gap: 14px; }
+.project-card.is-hidden { display: none; }
+
+/* Rythme éditorial : cartes « featured » décalées vers le bas, les autres vers le haut. */
+.project-card-featured { margin-top: clamp(0px, 6vw, 96px); }
+.project-card:not(.project-card-featured) { margin-top: 0; }
+
+.project-meta { margin-top: 10px; }
+.project-card h2 { max-width: 16ch; font-size: clamp(1.6rem, 2.8vw, 2.6rem); }
+.project-desc { max-width: 44ch; color: var(--ink-soft); }
+.project-card .link-arrow { align-self: flex-start; margin-top: 6px; }
+
+.filter-empty {
+  padding: 48px 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   4. Visuels (compositions abstraites en CSS)
+   ========================================================================== */
+.project-preview {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.project-card-featured .project-preview { aspect-ratio: 5 / 4; }
+
+/* Le contenu zoome dans le cadre arrondi au survol. */
+.project-visual {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .8s var(--ease);
+}
+.project-card:hover .project-visual { transform: scale(1.04); }
+
+/* 01 · Logistique : fenêtre d'interface sur fond accent. */
+.preview-logistics { background: var(--accent); color: #fff; }
+.preview-window {
+  position: absolute;
+  top: 14%;
+  left: 10%;
+  right: 24%;
+  bottom: 18%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 14px 1fr 1fr;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .3);
+}
+.preview-window span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .7); }
+.preview-window i { border-radius: 8px; background: rgba(255, 255, 255, .22); }
+.preview-window i:nth-of-type(1) { grid-column: span 2; background: var(--highlight); }
+.preview-word {
+  position: absolute;
+  right: 7%;
+  bottom: 8%;
+  font-size: clamp(2.6rem, 7vw, 6rem);
+  font-weight: 500;
+  line-height: .9;
+  letter-spacing: -.05em;
+}
+
+/* 02 · Facturation : feuille de facture sur fond highlight. */
+.preview-invoice { background: var(--highlight); color: var(--ink); }
+.invoice-shape {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(46%, 240px);
+  padding: 22px;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  box-shadow: 0 24px 50px rgba(12, 12, 20, .15);
+  transform: rotate(-4deg);
+}
+.invoice-shape b { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .12em; }
+.invoice-shape span { display: block; height: 8px; border-radius: 4px; background: var(--line); }
+.invoice-shape span:nth-of-type(2) { width: 70%; }
+.invoice-shape span:nth-of-type(3) { width: 45%; }
+.invoice-shape strong { margin-top: 8px; font-size: 1.6rem; font-weight: 500; letter-spacing: -.03em; color: var(--accent); }
+
+/* 03 · Étude : cartes empilées sur fond sombre. */
+.preview-study { background: var(--dark); color: #fff; }
+.study-shape {
+  position: absolute;
+  top: 14%;
+  left: 9%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 44%;
+}
+.study-shape span { display: block; height: 18%; min-height: 28px; border-radius: 999px; background: rgba(255, 255, 255, .14); }
+.study-shape span:nth-of-type(1) { width: 100%; background: var(--accent); }
+.study-shape span:nth-of-type(2) { width: 82%; }
+.study-shape span:nth-of-type(3) { width: 64%; }
+.study-shape i {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin-top: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--highlight);
+}
+.preview-study b {
+  position: absolute;
+  right: 8%;
+  bottom: 9%;
+  font-size: clamp(1.8rem, 4.6vw, 3.8rem);
+  font-weight: 500;
+  line-height: .92;
+  letter-spacing: -.04em;
+  text-align: right;
+}
+
+/* 04 · Mobilité : tracé d'itinéraire et carte. */
+.preview-mobility { background: #e3e6ff; color: var(--ink); }
+.route-line { position: absolute; inset: 14% 12% 18% 10%; }
+.route-line::before {
+  position: absolute;
+  inset: 0;
+  border: 3px dashed var(--accent);
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 80px 0 0 0;
+  content: "";
+}
+.route-line i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid #fff;
+}
+.route-line i:nth-of-type(1) { top: -8px; right: 0; }
+.route-line i:nth-of-type(2) { top: 40%; left: -8px; }
+.route-line i:nth-of-type(3) { bottom: -8px; left: 20%; background: var(--highlight); }
+.route-card {
+  position: absolute;
+  right: 8%;
+  bottom: 9%;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: #fff;
+}
+.route-card b { font-size: 1.5rem; font-weight: 500; line-height: .95; letter-spacing: -.03em; }
+.route-card span { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; color: var(--highlight); }
+
+/* ==========================================================================
+   5. Section GitHub (fond sombre)
+   ========================================================================== */
+.github-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+  margin-bottom: clamp(40px, 6vw, 80px);
+}
+.github-head .display-l { margin-top: 16px; max-width: 12ch; }
+.github-lead { max-width: 32ch; color: rgba(255, 255, 255, .65); }
+
+.section-dark .repo-card { background: #16161f; border-color: rgba(255, 255, 255, .1); color: #fff; }
+.section-dark .repo-card:not(.repo-card-skeleton):hover { border-color: var(--highlight); }
+.section-dark .repo-card-skeleton {
+  background: linear-gradient(100deg, #16161f 30%, #24242f 50%, #16161f 70%);
+  background-size: 300% 100%;
+}
+.section-dark .repo-card-top,
+.section-dark .repo-description,
+.section-dark .repo-status { color: rgba(255, 255, 255, .6); }
+.section-dark .repo-stars { color: #fff; }
+.section-dark .repo-links a:hover { color: var(--highlight); }
+
+/* ==========================================================================
+   6. Responsive
+   ========================================================================== */
+@media (max-width: 900px) {
+  .projects-hero-title { grid-column: 1 / -1; }
+  .projects-count { grid-column: 1 / -1; margin-top: 0; }
+  .projects-hero-lead { grid-column: 1 / -1; justify-self: start; text-align: left; }
+  .projects-grid { column-gap: 16px; }
+  .project-card-featured { margin-top: 0; }
+}
+
+@media (max-width: 640px) {
+  .projects-hero { padding-top: 120px; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .filter-bar { gap: 8px; }
+  .filter-button { padding: 8px 14px; }
+  .project-card-featured .project-preview { aspect-ratio: 4 / 3; }
+}
+
+/* ==========================================================================
+   7. Mouvement réduit
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .project-visual,
+  .filter-button { transition: none; }
+  .project-card:hover .project-visual { transform: none; }
+}
