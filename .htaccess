@@ -1,0 +1,4 @@
+# Redirection forcée vers HTTPS (certificat Let's Encrypt LWS)
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
