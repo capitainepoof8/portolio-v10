@@ -21,6 +21,9 @@ Le menu est un panneau plein écran (`.site-menu`) présent dans chaque page, ou
 - `ressources/` : images du site (portrait, logo, favicon)
 - `ressources/icons/` : logos des technologies, issus de Devicon (licence MIT)
 - `docs/maquettes/` : captures de maquette (non utilisées par le site)
+- `.htaccess` : redirection forcée vers HTTPS sur l'hébergement Apache LWS
+- `robots.txt` : règles pour les robots d'indexation et lien vers le sitemap
+- `sitemap.xml` : liste des pages pour Google Search Console
 
 ## Polices
 
